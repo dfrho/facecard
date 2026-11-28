@@ -1,0 +1,153 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #faf8f5); }
+
+    /* FaceCard's own styles at 1x (Tailwind values from the app); the camera scales the page 2-2.1x. */
+    .ui-arrive { position: absolute; inset: 0; }
+    .ui-cam { position: absolute; left: 0; top: 0; width: 960px; height: 1400px; transform-origin: 0 0; }
+    .ui-page { position: absolute; left: 0; top: 0; width: 960px; height: 1400px; background: var(--color-ground, #faf8f5); color: #191615; font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 24px; }
+    .ui-header { position: absolute; left: 0; top: 0; width: 960px; height: 64px; border-bottom: 1px solid #dad3c8; }
+    .ui-logo { position: absolute; left: 24px; top: 18px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 20px; line-height: 28px; letter-spacing: -0.025em; }
+    .ui-nav { position: absolute; right: 24px; top: 14px; display: flex; align-items: center; gap: 24px; font-size: 14px; line-height: 20px; color: #70645c; }
+    .ui-btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; height: 40px; padding: 0 16px; }
+    .ui-btn-sm { height: 36px; padding: 0 12px; }
+    .ui-btn-primary { background: #25777e; color: #faf8f5; }
+    .ui-btn-outline { border: 1px solid #dad3c8; background: #faf8f5; color: #191615; }
+    .ui-step { position: absolute; left: 56px; top: 120px; font-size: 12px; line-height: 16px; letter-spacing: 0.2em; text-transform: uppercase; color: #70645c; }
+    .ui-h1 { position: absolute; left: 56px; top: 148px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 36px; line-height: 40px; }
+    .ui-lead { position: absolute; left: 56px; top: 200px; width: 848px; font-size: 18px; line-height: 28px; color: #70645c; }
+    .ui-card { position: absolute; left: 56px; top: 260px; width: 848px; border: 1px solid #dad3c8; border-radius: 12px; background: #f2eee9; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .ui-abs { position: absolute; }
+    .ui-h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; line-height: 28px; }
+    .ui-h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 18px; line-height: 28px; }
+    .ui-small { font-size: 14px; line-height: 20px; color: #70645c; }
+    .ui-label { font-size: 14px; line-height: 14px; font-weight: 500; }
+    .ui-input { height: 40px; border: 1px solid #dad3c8; border-radius: 6px; background: #faf8f5; padding: 0 12px; font-size: 14px; line-height: 38px; white-space: nowrap; overflow: hidden; }
+    .ui-help { font-size: 12px; line-height: 16px; color: #70645c; }
+    .ui-rule { position: absolute; left: 32px; width: 784px; height: 1px; background: #dad3c8; }
+
+    #s1-focus { position: absolute; inset: -1px; border-radius: 6px; box-shadow: 0 0 0 2px #faf8f5, 0 0 0 4px #25777e; }
+    #s1-next-press { position: absolute; inset: 0; border-radius: 6px; background: rgba(250,248,245,.1); }
+
+    .cursor { position: absolute; left: 0; top: 0; width: 38px; height: 56px; z-index: 50; }
+  </style>
+
+  <div id="root" data-composition-id="step1" data-width="1920" data-height="1080">
+    <div id="s1-arrive" class="ui-arrive clip" data-start="0" data-duration="4.4" data-track-index="0">
+      <div id="s1-cam" class="ui-cam">
+        <div class="ui-page">
+          <div class="ui-header">
+            <div class="ui-logo">FaceCard</div>
+            <div class="ui-nav"><span>Features</span><span>Pricing</span><span class="ui-btn ui-btn-sm ui-btn-outline">Logout</span></div>
+          </div>
+          <div class="ui-step" data-layout-ignore>Step 1 of 5</div>
+          <h1 class="ui-h1">Create Your Profile</h1>
+          <p class="ui-lead">Tell us about yourself and we'll craft your AI-powered video business card.</p>
+
+          <div class="ui-card" style="height: 912px">
+            <h2 class="ui-abs ui-h2" style="left:32px;top:32px">Profile Information</h2>
+            <p class="ui-abs ui-small" style="left:32px;top:66px">We'll use this to personalize your video business card.</p>
+
+            <h3 class="ui-abs ui-h3" style="left:32px;top:106px">Basic Information</h3>
+            <div class="ui-abs ui-label" style="left:32px;top:150px">First Name *</div>
+            <div class="ui-abs ui-input" style="left:32px;top:172px;width:384px">Alex</div>
+            <div class="ui-abs ui-label" style="left:432px;top:150px">Last Name *</div>
+            <div class="ui-abs ui-input" style="left:432px;top:172px;width:384px">Rivera</div>
+            <div class="ui-abs ui-label" style="left:32px;top:228px">Job Title *</div>
+            <div class="ui-abs ui-input" style="left:32px;top:250px;width:784px">Product Designer</div>
+            <div class="ui-abs ui-label" style="left:32px;top:306px">Company / Organization</div>
+            <div class="ui-abs ui-input" style="left:32px;top:328px;width:784px">Independent</div>
+            <div class="ui-abs ui-label" style="left:32px;top:384px">Email *</div>
+            <div class="ui-abs ui-input" style="left:32px;top:406px;width:784px">alex@example.com</div>
+
+            <div class="ui-rule" style="top:470px"></div>
+            <h3 class="ui-abs ui-h3" style="left:32px;top:494px">Your Ask – What You Need Help With</h3>
+            <div class="ui-abs ui-label" style="left:32px;top:542px">Right now, what's the #1 thing you need help with?</div>
+            <div id="s1-ask-input" class="ui-abs ui-input" style="left:32px;top:564px;width:784px">
+              <span id="s1-ask-text">I'm looking for a design lead role at a climate tech startup.</span>
+              <div id="s1-focus"></div>
+            </div>
+            <div class="ui-abs ui-help" data-layout-ignore style="left:32px;top:612px">Make it clear! Be specific about what you're looking for.</div>
+            <div class="ui-abs ui-label" style="left:32px;top:648px">What's a secondary thing you'd love support with? (Optional)</div>
+            <div class="ui-abs ui-input" style="left:32px;top:670px;width:784px">Intros to founders building in climate tech.</div>
+            <div class="ui-abs ui-label" style="left:32px;top:730px">What's the best way for someone to reach you?</div>
+            <div class="ui-abs ui-input" style="left:32px;top:752px;width:784px">LinkedIn DM</div>
+
+            <div class="ui-rule" style="top:816px"></div>
+            <div class="ui-abs" style="right:32px;top:840px;display:flex;gap:12px">
+              <span class="ui-btn ui-btn-outline">Save Draft</span>
+              <span id="s1-next" class="ui-btn ui-btn-primary" style="position:relative">Next: Interests &amp; Skills<span id="s1-next-press"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <svg id="s1-cursor" class="cursor" viewBox="0 0 30 44" aria-hidden="true">
+        <path d="M2 2 L2 36 L10 28.5 L15.5 41 L21 38.5 L15.5 26.5 L26 26.5 Z" fill="#191615" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function splitChars(root) {
+        const out = [];
+        const walk = node => {
+          Array.from(node.childNodes).forEach(child => {
+            if (child.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              for (const ch of child.textContent) {
+                const s = document.createElement('span');
+                s.textContent = ch;
+                frag.appendChild(s);
+                out.push(s);
+              }
+              node.replaceChild(frag, child);
+            } else if (child.nodeType === 1) {
+              walk(child);
+            }
+          });
+        };
+        walk(root);
+        return out;
+      }
+      const askChars = splitChars(document.querySelector('#s1-ask-text'));
+
+      // Camera states, as page scale and screen offset (page is 960 px wide at 1x).
+      const EST = { scale: 2, x: 0, y: 0 };            // header, title, Basic Information
+      const ASK = { scale: 2.6, x: -156, y: -1644 };    // the Your Ask field, close enough to read on a phone
+      const BTN = { scale: 2, x: 0, y: -1240 };         // the button row
+
+      const tl = gsap.timeline({ paused: true });
+      // A click arrives: the new page comes in slightly large and settles.
+      tl.fromTo('#s1-cam', { scale: EST.scale * 1.06, x: -57.6, y: -32.4 },
+        { scale: EST.scale, x: EST.x, y: EST.y, duration: 0.45, ease: 'expo.out' }, 0);
+
+      // Pan to the ask (a scroll, so it blurs on the way).
+      tl.to('#s1-cam', { scale: ASK.scale, x: ASK.x, y: ASK.y, duration: 0.55, ease: 'power2.inOut' }, 0.5);
+      tl.fromTo('#s1-cam', { filter: 'blur(0px)' }, { filter: 'blur(5px)', duration: 0.27, ease: 'power2.in' }, 0.5);
+      tl.to('#s1-cam', { filter: 'blur(0px)', duration: 0.28, ease: 'power2.out' }, 0.77);
+
+      // The cursor comes in from off-screen and clicks the field.
+      tl.fromTo('#s1-cursor', { x: 1990, y: 1150, scale: 1, transformOrigin: '3px 3px' }, { x: 1664, y: 552, duration: 0.5, ease: 'power2.inOut' }, 0.65);
+      tl.to('#s1-cursor', { scale: 0.86, duration: 0.08, ease: 'power2.in' }, 1.2);
+      tl.to('#s1-cursor', { scale: 1, duration: 0.08, ease: 'power2.out' }, 1.28);
+      tl.fromTo('#s1-focus', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.2);
+
+      // Alex types the ask.
+      tl.fromTo(askChars, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 1 / 36, ease: 'none' }, 1.28);
+
+      // Pull back to the buttons and press Next.
+      tl.to('#s1-cam', { scale: BTN.scale, x: BTN.x, y: BTN.y, duration: 0.45, ease: 'power2.inOut' }, 3.3);
+      tl.to('#s1-cursor', { x: 1540, y: 1000, duration: 0.5, ease: 'power2.inOut' }, 3.35);
+      tl.to('#s1-cursor', { scale: 0.86, duration: 0.08, ease: 'power2.in' }, 4.15);
+      tl.to('#s1-cursor', { scale: 1, duration: 0.08, ease: 'power2.out' }, 4.23);
+      tl.fromTo('#s1-next-press', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.15);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['step1'] = tl;
+    })();
+  </script>
+</template>

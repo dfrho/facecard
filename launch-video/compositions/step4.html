@@ -1,0 +1,130 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #faf8f5); }
+
+    .ui-arrive { position: absolute; inset: 0; }
+    .ui-cam { position: absolute; left: 0; top: 0; width: 960px; height: 900px; transform-origin: 0 0; }
+    .ui-page { position: absolute; left: 0; top: 0; width: 960px; height: 900px; background: var(--color-ground, #faf8f5); color: #191615; font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 24px; }
+    .ui-header { position: absolute; left: 0; top: 0; width: 960px; height: 64px; border-bottom: 1px solid #dad3c8; }
+    .ui-logo { position: absolute; left: 24px; top: 18px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 20px; line-height: 28px; letter-spacing: -0.025em; }
+    .ui-nav { position: absolute; right: 24px; top: 14px; display: flex; align-items: center; gap: 24px; font-size: 14px; line-height: 20px; color: #70645c; }
+    .ui-btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; height: 40px; padding: 0 16px; }
+    .ui-btn-sm { height: 36px; padding: 0 12px; }
+    .ui-btn-lg { height: 44px; padding: 0 32px; }
+    .ui-btn-primary { background: #25777e; color: #faf8f5; }
+    .ui-btn-outline { border: 1px solid #dad3c8; background: #faf8f5; color: #191615; }
+    .ui-step { position: absolute; left: 56px; top: 120px; font-size: 12px; line-height: 16px; letter-spacing: 0.2em; text-transform: uppercase; color: #70645c; }
+    .ui-h1 { position: absolute; left: 56px; top: 148px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 36px; line-height: 40px; }
+    .ui-abs { position: absolute; }
+    .ui-h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; line-height: 28px; }
+
+    #s4-script { left: 56px; top: 264px; width: 408px; height: 400px; border: 1px solid #dad3c8; border-radius: 8px; background: #f2efea; box-shadow: 0 1px 2px rgba(0,0,0,.05); padding: 24px; overflow: hidden; white-space: pre-wrap; }
+    #s4-box { left: 496px; top: 264px; width: 408px; height: 229.5px; border-radius: 8px; background: #e7e2da; overflow: hidden; }
+    #s4-box-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 16px; text-align: center; color: #70645c; }
+    /* Alex's recorded take, voice only: the same initials, name and waveform the payoff plays. */
+    #s4-take { position: absolute; inset: 0; background: #191615; }
+    #s4-take-avatar {
+      position: absolute; left: 24px; top: 28px; width: 48px; height: 48px; border-radius: 24px; background: #25777e;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 20px; color: #faf8f5;
+    }
+    #s4-take-name { position: absolute; left: 86px; top: 28px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; line-height: 24px; color: #faf8f5; }
+    #s4-take-title { position: absolute; left: 86px; top: 52px; font-size: 14px; line-height: 20px; color: #b9b1a6; }
+    #s4-take-wave { position: absolute; left: 24px; top: 132px; width: 360px; height: 56px; }
+    #s4-take-wave svg { display: block; fill: #6b635c; }
+    #s4-record { left: 624px; top: 525.5px; width: 152px; }
+    #s4-label-again { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #s4-next { right: 56px; top: 696px; }
+    #s4-next-press { position: absolute; inset: 0; border-radius: 6px; background: rgba(250,248,245,.1); }
+    .cursor { position: absolute; left: 0; top: 0; width: 38px; height: 56px; z-index: 50; }
+  </style>
+
+  <div id="root" data-composition-id="step4" data-width="1920" data-height="1080">
+    <div id="s4-arrive" class="ui-arrive clip" data-start="0" data-duration="2.9" data-track-index="0">
+      <div id="s4-cam" class="ui-cam">
+        <div class="ui-page">
+          <div class="ui-header">
+            <div class="ui-logo">FaceCard</div>
+            <div class="ui-nav"><span>Features</span><span>Pricing</span><span class="ui-btn ui-btn-sm ui-btn-outline">Logout</span></div>
+          </div>
+          <div class="ui-step" data-layout-ignore>Step 4 of 5</div>
+          <h1 class="ui-h1">Record Your Video</h1>
+
+          <h2 class="ui-abs ui-h2" style="left:56px;top:220px">Your Script</h2>
+          <div id="s4-script" class="ui-abs">Hi, I'm Alex Rivera, a product designer.
+
+I help SaaS teams redesign onboarding so new users actually reach their first win fast, instead of getting lost and dropping off.
+
+Here's something you should know about me: I sketch every app on a paper napkin before I ever open Figma. I like solving the real problem before I touch a single pixel.
+
+I've redesigned onboarding for a B2B analytics app, and I built a design system that four product teams now share.</div>
+
+          <h2 class="ui-abs ui-h2" style="left:496px;top:220px">Record</h2>
+          <div id="s4-box" class="ui-abs">
+            <div id="s4-box-empty">Click "Record Video" below. Your video will appear here after recording.</div>
+            <div id="s4-take" data-layout-allow-occlusion>
+              <div id="s4-take-avatar">AR</div>
+              <div id="s4-take-name">Alex Rivera</div>
+              <div id="s4-take-title">Product Designer</div>
+              <div id="s4-take-wave"><svg width="360" height="56" viewBox="0 0 360 56" aria-hidden="true"><rect x="1.5" y="26.0" width="3" height="4" rx="1.5"/><rect x="7.5" y="1.5" width="3" height="53" rx="1.5"/><rect x="13.5" y="5.0" width="3" height="46" rx="1.5"/><rect x="19.5" y="26.0" width="3" height="4" rx="1.5"/><rect x="25.5" y="26.0" width="3" height="4" rx="1.5"/><rect x="31.5" y="2.0" width="3" height="52" rx="1.5"/><rect x="37.5" y="2.5" width="3" height="51" rx="1.5"/><rect x="43.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="49.5" y="2.0" width="3" height="52" rx="1.5"/><rect x="55.5" y="1.0" width="3" height="54" rx="1.5"/><rect x="61.5" y="3.0" width="3" height="50" rx="1.5"/><rect x="67.5" y="0.5" width="3" height="55" rx="1.5"/><rect x="73.5" y="8.5" width="3" height="39" rx="1.5"/><rect x="79.5" y="6.5" width="3" height="43" rx="1.5"/><rect x="85.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="91.5" y="1.5" width="3" height="53" rx="1.5"/><rect x="97.5" y="5.5" width="3" height="45" rx="1.5"/><rect x="103.5" y="3.0" width="3" height="50" rx="1.5"/><rect x="109.5" y="8.0" width="3" height="40" rx="1.5"/><rect x="115.5" y="17.0" width="3" height="22" rx="1.5"/><rect x="121.5" y="26.0" width="3" height="4" rx="1.5"/><rect x="127.5" y="26.0" width="3" height="4" rx="1.5"/><rect x="133.5" y="3.5" width="3" height="49" rx="1.5"/><rect x="139.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="145.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="151.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="157.5" y="7.5" width="3" height="41" rx="1.5"/><rect x="163.5" y="2.0" width="3" height="52" rx="1.5"/><rect x="169.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="175.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="181.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="187.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="193.5" y="1.5" width="3" height="53" rx="1.5"/><rect x="199.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="205.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="211.5" y="1.0" width="3" height="54" rx="1.5"/><rect x="217.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="223.5" y="5.0" width="3" height="46" rx="1.5"/><rect x="229.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="235.5" y="4.0" width="3" height="48" rx="1.5"/><rect x="241.5" y="1.5" width="3" height="53" rx="1.5"/><rect x="247.5" y="8.5" width="3" height="39" rx="1.5"/><rect x="253.5" y="4.0" width="3" height="48" rx="1.5"/><rect x="259.5" y="2.0" width="3" height="52" rx="1.5"/><rect x="265.5" y="7.5" width="3" height="41" rx="1.5"/><rect x="271.5" y="2.0" width="3" height="52" rx="1.5"/><rect x="277.5" y="7.5" width="3" height="41" rx="1.5"/><rect x="283.5" y="4.5" width="3" height="47" rx="1.5"/><rect x="289.5" y="8.5" width="3" height="39" rx="1.5"/><rect x="295.5" y="15.0" width="3" height="26" rx="1.5"/><rect x="301.5" y="26.0" width="3" height="4" rx="1.5"/><rect x="307.5" y="26.0" width="3" height="4" rx="1.5"/><rect x="313.5" y="1.5" width="3" height="53" rx="1.5"/><rect x="319.5" y="0.0" width="3" height="56" rx="1.5"/><rect x="325.5" y="2.0" width="3" height="52" rx="1.5"/><rect x="331.5" y="7.5" width="3" height="41" rx="1.5"/><rect x="337.5" y="1.0" width="3" height="54" rx="1.5"/><rect x="343.5" y="4.5" width="3" height="47" rx="1.5"/><rect x="349.5" y="20.0" width="3" height="16" rx="1.5"/><rect x="355.5" y="26.0" width="3" height="4" rx="1.5"/></svg></div>
+            </div>
+          </div>
+          <span id="s4-record" class="ui-abs ui-btn ui-btn-lg ui-btn-primary">
+            <span id="s4-label-record">Record Video</span>
+            <span id="s4-label-again">Record Again</span>
+          </span>
+
+          <span class="ui-abs ui-btn ui-btn-outline" style="left:56px;top:696px">Back</span>
+          <span id="s4-next" class="ui-abs ui-btn ui-btn-primary">Next: Share Your Card<span id="s4-next-press"></span></span>
+        </div>
+      </div>
+      <svg id="s4-cursor" class="cursor" viewBox="0 0 30 44" aria-hidden="true">
+        <path d="M2 2 L2 36 L10 28.5 L15.5 41 L21 38.5 L15.5 26.5 L26 26.5 Z" fill="#191615" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const EST = { scale: 2, x: 0, y: -200 };      // both columns and the Record button
+      const LOW = { scale: 2, x: 0, y: -500 };      // down to the Back / Next row
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#s4-cam', { scale: EST.scale * 1.06, x: -57.6, y: -244.4 },
+        { scale: EST.scale, x: EST.x, y: EST.y, duration: 0.45, ease: 'expo.out' }, 0);
+
+      // Before recording: the empty box, "Record Video", and Next disabled (the app's opacity-50).
+      tl.fromTo('#s4-take', { clipPath: 'circle(0px at 204px 283.5px)' },
+        { clipPath: 'circle(0px at 204px 283.5px)', duration: 0.01 }, 0);
+      tl.fromTo('#s4-label-again', { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      tl.fromTo('#s4-next', { opacity: 0.5 }, { opacity: 0.5, duration: 0.01 }, 0);
+
+      // Click Record Video.
+      tl.fromTo('#s4-cursor', { x: 1540, y: 1000, scale: 1, transformOrigin: '3px 3px' },
+        { x: 1400, y: 895, duration: 0.45, ease: 'power2.inOut' }, 0.15);
+      tl.to('#s4-cursor', { scale: 0.86, duration: 0.08, ease: 'power2.in' }, 0.75);
+      tl.to('#s4-cursor', { scale: 1, duration: 0.08, ease: 'power2.out' }, 0.83);
+
+      // The recording lands in the box, opening from the button that was clicked.
+      tl.to('#s4-take', { clipPath: 'circle(520px at 204px 283.5px)', duration: 0.3, ease: 'power2.out' }, 0.75);
+      tl.to('#s4-label-record', { opacity: 0, duration: 0.01 }, 0.75);
+      tl.to('#s4-label-again', { opacity: 1, duration: 0.01 }, 0.75);
+      tl.to('#s4-next', { opacity: 1, duration: 0.15, ease: 'power2.out' }, 1.1);
+      // The app swaps the empty-state text for the video.
+      tl.fromTo('#s4-box-empty', { opacity: 1 }, { opacity: 0, duration: 0.01 }, 1.05);
+
+      // Down to Next: Share Your Card.
+      tl.to('#s4-cam', { scale: LOW.scale, x: LOW.x, y: LOW.y, duration: 0.45, ease: 'power2.inOut' }, 1.75);
+      tl.to('#s4-cursor', { x: 1623, y: 932, duration: 0.55, ease: 'power2.inOut' }, 1.8);
+      tl.to('#s4-cursor', { scale: 0.86, duration: 0.08, ease: 'power2.in' }, 2.6);
+      tl.to('#s4-cursor', { scale: 1, duration: 0.08, ease: 'power2.out' }, 2.68);
+      tl.fromTo('#s4-next-press', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 2.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['step4'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#faf8f5"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#191615"},
+    {"id":"color-accent","type":"color","label":"Accent (teal)","default":"#25777e"},
+    {"id":"color-accent-on-dark","type":"color","label":"Accent on dark","default":"#30a1ab"},
+    {"id":"color-jacket","type":"color","label":"Jacket","default":"#23201d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        src: url('assets/fonts/fraunces-latin.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Fraunces';
+        src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2');
+        font-weight: 100 900;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: 'DM Sans';
+        src: url('assets/fonts/dm-sans-latin.woff2') format('woff2');
+        font-weight: 100 1000;
+        font-style: normal;
+      }
+      :root {
+        --color-ground: #faf8f5;
+        --color-ink: #191615;
+        --color-accent: #25777e;
+        --color-accent-on-dark: #30a1ab;
+        --color-jacket: #23201d;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'DM Sans', sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="40.4"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Shots 1-2: the meetup, the cut-off ask, the card on the pile -->
+      <div id="meetup" data-composition-id="meetup" data-composition-src="compositions/meetup.html"
+        data-start="0" data-duration="6.7" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+      <!-- Shot 3: the idea named -->
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html"
+        data-start="6.7" data-duration="2.2" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+      <!-- Shot 4: Step 1, Alex types the ask -->
+      <div id="step1" data-composition-id="step1" data-composition-src="compositions/step1.html"
+        data-start="8.9" data-duration="4.4" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+      <!-- Shot 5: Step 3, the script arrives with the ask in it -->
+      <div id="step3" data-composition-id="step3" data-composition-src="compositions/step3.html"
+        data-start="13.3" data-duration="4.4" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+      <!-- Shot 6: Step 4, record -->
+      <div id="step4" data-composition-id="step4" data-composition-src="compositions/step4.html"
+        data-start="17.7" data-duration="2.9" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+      <!-- Shot 7: Step 5, the link and the QR code -->
+      <div id="step5" data-composition-id="step5" data-composition-src="compositions/step5.html"
+        data-start="20.6" data-duration="4" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+      <!-- Shot 8: the QR code on the badge, the scan, the take, the claim -->
+      <div id="payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html"
+        data-start="24.6" data-duration="12.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+      <!-- Shot 9: the end card -->
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
+        data-start="37.2" data-duration="3.2" data-track-index="1" data-track-kind="graphics"
+        data-width="1920" data-height="1080"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
