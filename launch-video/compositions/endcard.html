@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-accent, #25777e); }
+    #ec-scene { position: absolute; inset: 0; background: var(--color-accent, #25777e); }
+    #ec-mark {
+      position: absolute; left: 0; top: 300px; width: 1920px; text-align: center;
+      font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 168px; line-height: 1;
+      letter-spacing: -0.025em; color: var(--color-ground, #faf8f5);
+    }
+    #ec-mark span { display: inline-block; }
+    /* The home page's closing button: cream fill, teal text, arrow */
+    #ec-btn {
+      position: absolute; left: 960px; top: 556px; height: 100px; padding: 0 84px; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 18px; white-space: nowrap;
+      background: var(--color-ground, #faf8f5); color: var(--color-accent, #25777e);
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 42px;
+    }
+    #ec-btn-press { position: absolute; inset: 0; border-radius: 12px; background: rgba(37,119,126,.1); }
+    #ec-url {
+      position: absolute; left: 0; top: 720px; width: 1920px; text-align: center;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 34px; color: rgba(250,248,245,.8);
+    }
+    .cursor { position: absolute; left: 0; top: 0; width: 38px; height: 56px; z-index: 50; }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"cta","type":"string","label":"Button","default":"Get Started for Free"},
+      {"id":"site","type":"string","label":"Address","default":"facecard-amber.vercel.app"}
+    ]'>
+    <div id="ec-scene" class="clip" data-start="0" data-duration="3.2" data-track-index="0">
+      <div id="ec-mark"><span id="ec-wordmark">FaceCard</span></div>
+      <div id="ec-btn">
+        <span data-var-text="cta">Get Started for Free</span>
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <span id="ec-btn-press"></span>
+      </div>
+      <p id="ec-url" data-var-text="site">facecard-amber.vercel.app</p>
+      <svg id="ec-cursor" class="cursor" viewBox="0 0 30 44" aria-hidden="true">
+        <path d="M2 2 L2 36 L10 28.5 L15.5 41 L21 38.5 L15.5 26.5 L26 26.5 Z" fill="#191615" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // The button is centred by its own width.
+      tl.set('#ec-btn', { xPercent: -50 }, 0);
+
+      // The wordmark wipes in left to right.
+      tl.fromTo('#ec-wordmark', { clipPath: 'inset(-20% 100% -20% 0%)' },
+        { clipPath: 'inset(-20% 0% -20% 0%)', duration: 0.55, ease: 'power3.out' }, 0.1);
+
+      // The call to action arrives a beat later, then the address.
+      tl.fromTo('#ec-btn', { opacity: 0, scale: 0.92, filter: 'blur(6px)' },
+        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out' }, 0.7);
+      tl.fromTo('#ec-url', { opacity: 0, filter: 'blur(8px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' }, 1.0);
+
+      // One click on Get Started.
+      tl.fromTo('#ec-cursor', { x: 1990, y: 1150, scale: 1, transformOrigin: '3px 3px' },
+        { x: 1100, y: 616, duration: 0.55, ease: 'power2.inOut' }, 1.25);
+      tl.to('#ec-cursor', { scale: 0.86, duration: 0.08, ease: 'power2.in' }, 1.95);
+      tl.to('#ec-cursor', { scale: 1, duration: 0.08, ease: 'power2.out' }, 2.03);
+      tl.fromTo('#ec-btn-press', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.95);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['endcard'] = tl;
+    })();
+  </script>
+</template>

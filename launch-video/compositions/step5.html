@@ -1,0 +1,105 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #faf8f5); }
+
+    .ui-arrive { position: absolute; inset: 0; }
+    .ui-cam { position: absolute; left: 0; top: 0; width: 960px; height: 1000px; transform-origin: 0 0; }
+    .ui-page { position: absolute; left: 0; top: 0; width: 960px; height: 1000px; background: var(--color-ground, #faf8f5); color: #191615; font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 24px; }
+    .ui-header { position: absolute; left: 0; top: 0; width: 960px; height: 64px; border-bottom: 1px solid #dad3c8; }
+    .ui-logo { position: absolute; left: 24px; top: 18px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 20px; line-height: 28px; letter-spacing: -0.025em; }
+    .ui-nav { position: absolute; right: 24px; top: 14px; display: flex; align-items: center; gap: 24px; font-size: 14px; line-height: 20px; color: #70645c; }
+    .ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; height: 40px; padding: 0 16px; }
+    .ui-btn-sm { height: 36px; padding: 0 12px; }
+    .ui-btn-outline { border: 1px solid #dad3c8; background: #faf8f5; color: #191615; }
+    .ui-step { position: absolute; left: 56px; top: 120px; font-size: 12px; line-height: 16px; letter-spacing: 0.2em; text-transform: uppercase; color: #70645c; }
+    .ui-h1 { position: absolute; left: 56px; top: 148px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 36px; line-height: 40px; }
+    .ui-lead { position: absolute; left: 56px; top: 200px; width: 848px; font-size: 18px; line-height: 28px; color: #70645c; }
+    .ui-card { position: absolute; left: 56px; top: 260px; width: 848px; border: 1px solid #dad3c8; border-radius: 12px; background: #f2eee9; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .ui-abs { position: absolute; }
+    .ui-h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; line-height: 28px; }
+    .ui-h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 18px; line-height: 28px; }
+    .ui-small { font-size: 14px; line-height: 20px; color: #70645c; }
+    .ui-input { height: 40px; border: 1px solid #dad3c8; border-radius: 6px; background: #faf8f5; padding: 0 12px; font-size: 14px; line-height: 38px; white-space: nowrap; overflow: hidden; }
+    .ui-inner { position: absolute; border: 1px solid #dad3c8; border-radius: 12px; }
+
+    #s5-qr { left: 400px; top: 522px; width: 160px; height: 160px; border-radius: 6px; box-shadow: 0 0 0 1px #dad3c8; overflow: hidden; }
+    #s5-qr img { display: block; width: 100%; height: 100%; }
+    /* The QR code that carries on into the next scene, at the same screen position as the page's. */
+    #s5-carry { position: absolute; left: 768px; top: 372px; width: 384px; height: 384px; border-radius: 14px; overflow: hidden; background: url('assets/images/qr.svg') center / 100% 100% no-repeat; }
+    .cursor { position: absolute; left: 0; top: 0; width: 38px; height: 56px; z-index: 50; }
+  </style>
+
+  <div id="root" data-composition-id="step5" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"video-link","type":"string","label":"Video link shown on the share page","default":"https://www.loom.com/share/alex-rivera-intro"}
+    ]'>
+    <div id="s5-arrive" class="ui-arrive clip" data-start="0" data-duration="4" data-track-index="0">
+      <div id="s5-cam" class="ui-cam">
+        <div class="ui-page">
+          <div class="ui-header">
+            <div class="ui-logo">FaceCard</div>
+            <div class="ui-nav"><span>Features</span><span>Pricing</span><span class="ui-btn ui-btn-sm ui-btn-outline">Logout</span></div>
+          </div>
+          <div class="ui-step" data-layout-ignore>Step 5 of 5</div>
+          <h1 class="ui-h1">Share Your Card</h1>
+          <p class="ui-lead">Share your video with your network and start making connections.</p>
+
+          <div class="ui-card" style="height: 760px">
+            <h2 class="ui-abs ui-h2" style="left:32px;top:32px">Your Shareable Link</h2>
+            <p class="ui-abs ui-small" style="left:32px;top:66px">Copy and share this link with your network.</p>
+            <div class="ui-abs ui-input" style="left:32px;top:110px;width:688px" data-var-text="video-link">https://www.loom.com/share/alex-rivera-intro</div>
+            <span class="ui-abs ui-btn ui-btn-outline" style="left:728px;top:110px;width:88px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </span>
+
+            <div class="ui-inner" style="left:32px;top:174px;width:784px;height:316px">
+              <h3 class="ui-abs ui-h3" style="left:16px;top:16px">QR Code</h3>
+              <p class="ui-abs ui-small" style="left:16px;top:52px">Scanning it opens your video. Add it to slides, name badges or a printed card.</p>
+              <span class="ui-abs ui-btn ui-btn-sm ui-btn-outline" style="left:320px;top:264px;width:144px">Download QR Code</span>
+            </div>
+
+            <div class="ui-inner" style="left:32px;top:514px;width:784px;height:110px">
+              <h3 class="ui-abs ui-h3" style="left:16px;top:16px">Share on Social Media</h3>
+            </div>
+          </div>
+          <div id="s5-qr" class="ui-abs"><img src="assets/images/qr.svg" alt="" /></div>
+        </div>
+      </div>
+      <div id="s5-carry"></div>
+      <svg id="s5-cursor" class="cursor" viewBox="0 0 30 44" aria-hidden="true">
+        <path d="M2 2 L2 36 L10 28.5 L15.5 41 L21 38.5 L15.5 26.5 L26 26.5 Z" fill="#191615" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const EST = { scale: 2, x: 0, y: 0 };
+      const QR = { scale: 2.4, x: -192, y: -880.8 };   // the QR Code card
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#s5-cam', { scale: EST.scale * 1.06, x: -57.6, y: -32.4 },
+        { scale: EST.scale, x: EST.x, y: EST.y, duration: 0.45, ease: 'expo.out' }, 0);
+
+      // The cursor's job is done; it leaves.
+      tl.fromTo('#s5-cursor', { x: 1623, y: 932, opacity: 1 }, { x: 2000, y: 1180, duration: 0.4, ease: 'power3.in' }, 0.5);
+
+      // Push to the QR card, then the code draws in from the top.
+      tl.to('#s5-cam', { scale: QR.scale, x: QR.x, y: QR.y, duration: 0.5, ease: 'power2.inOut' }, 0.6);
+      tl.fromTo('#s5-qr img', { clipPath: 'inset(0 0 100% 0)' },
+        { clipPath: 'inset(0 0 0% 0)', duration: 0.5, ease: 'power2.out' }, 1.1);
+
+      // Carry across: the page blurs away and only the QR code stays.
+      tl.fromTo('#s5-carry', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 3.3);
+      tl.fromTo('#s5-cam', { opacity: 1, filter: 'blur(0px)' },
+        { opacity: 0, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in', immediateRender: false }, 3.32);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['step5'] = tl;
+    })();
+  </script>
+</template>

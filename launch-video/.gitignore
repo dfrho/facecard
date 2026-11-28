@@ -1,0 +1,3 @@
+# HyperFrames local state: previews, check reports, snapshots, thumbnails
+.hyperframes/
+.thumbnails/

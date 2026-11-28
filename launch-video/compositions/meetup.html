@@ -1,0 +1,170 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-jacket, #23201d); }
+    #mt-scene { position: absolute; inset: 0; overflow: hidden; }
+    #mt-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 2160px; will-change: transform; }
+
+    /* Alex's jacket: a dark twill, so the badge hangs on fabric rather than floating in a void */
+    #mt-jacket {
+      position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background-color: var(--color-jacket, #23201d);
+      background-image: repeating-linear-gradient(45deg, #2b2825 0 2px, transparent 2px 6px);
+    }
+    #mt-lanyard {
+      position: absolute; left: 604px; top: 0; width: 72px; height: 176px;
+      background: var(--color-accent, #25777e);
+      box-shadow: inset 6px 0 0 rgba(0,0,0,.18), inset -6px 0 0 rgba(0,0,0,.18);
+    }
+    #mt-clip {
+      position: absolute; left: 610px; top: 150px; width: 60px; height: 74px; border-radius: 10px;
+      background: #b9b4ac; border: 2px solid #8f8a83; z-index: 3;
+    }
+    .badge {
+      position: absolute; left: 360px; top: 190px; width: 560px; height: 760px; border-radius: 18px;
+      background: #fbfaf7; box-shadow: 0 24px 48px rgba(0,0,0,.45);
+    }
+    .badge-slot { position: absolute; left: 220px; top: 34px; width: 120px; height: 20px; border-radius: 10px; background: #dad3c8; }
+    .badge-name {
+      position: absolute; left: 56px; top: 112px; width: 460px;
+      font-family: 'Fraunces', serif; font-weight: 600; font-size: 84px; line-height: 1; color: var(--color-ink, #191615);
+    }
+    .badge-title {
+      position: absolute; left: 56px; top: 300px;
+      font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 38px; color: #70645c;
+    }
+
+    /* The conversation, on the right of the frame */
+    .line { position: absolute; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 54px; line-height: 1.2; color: #d9d3c9; }
+    #mt-q1 { right: 120px; top: 190px; width: 760px; text-align: right; }
+    #mt-a1 {
+      left: 1040px; top: 360px; width: 780px;
+      font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 66px; line-height: 1.15; color: #faf8f5;
+    }
+    #mt-a1 .ask { color: var(--color-accent-on-dark, #30a1ab); }
+    #mt-q2 { right: 120px; top: 660px; width: 760px; text-align: right; }
+    .word { display: inline-block; }
+
+    /* The table and the pile of cards */
+    #mt-table {
+      position: absolute; left: 0; top: 1080px; width: 1920px; height: 1080px; overflow: hidden;
+      background-color: #4a3b30;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 2px, transparent 2px 23px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 9px);
+    }
+    .card {
+      position: absolute; width: 700px; height: 400px; border-radius: 10px;
+      background: #fbfaf7; box-shadow: 0 10px 22px rgba(0,0,0,.35);
+    }
+    .card-name { position: absolute; left: 48px; top: 124px; font-family: 'Fraunces', serif; font-weight: 600; font-size: 50px; line-height: 1; color: var(--color-ink, #191615); }
+    .card-title { position: absolute; left: 48px; top: 196px; font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 30px; color: #70645c; }
+    .card-place { position: absolute; left: 48px; top: 240px; font-family: 'DM Sans', sans-serif; font-size: 28px; color: #70645c; }
+    #mt-alexcard { left: 550px; top: 440px; background: var(--color-ground, #faf8f5); z-index: 5; }
+  </style>
+
+  <div id="root" data-composition-id="meetup" data-width="1920" data-height="1080">
+    <div id="mt-scene" class="clip" data-start="0" data-duration="6.7" data-track-index="0">
+      <div id="mt-cam">
+        <div id="mt-jacket">
+          <div id="mt-lanyard"></div>
+          <div id="mt-clip"></div>
+          <div id="mt-badge" class="badge">
+            <div class="badge-slot"></div>
+            <div class="badge-name">Alex<br />Rivera</div>
+            <div class="badge-title">Product Designer</div>
+          </div>
+          <p id="mt-q1" class="line">So what are you looking for?</p>
+          <p id="mt-a1" class="line"><span>Right now I'm looking for a </span><span class="ask">design lead ro—</span></p>
+          <p id="mt-q2" class="line">
+            <span class="word">Sorry,</span> <span class="word">the</span> <span class="word">talk's</span>
+            <span class="word">starting.</span> <span class="word">Got</span> <span class="word">a</span>
+            <span class="word">card?</span>
+          </p>
+        </div>
+
+        <div id="mt-table">
+          <div class="card" data-layout-ignore style="left:470px;top:400px;transform:rotate(-9deg)"><div class="card-name">Jordan Lee</div><div class="card-title">Growth Marketer</div></div>
+          <div class="card" data-layout-ignore style="left:600px;top:470px;transform:rotate(7deg)"><div class="card-name">Priya Shah</div><div class="card-title">Data Scientist</div></div>
+          <div class="card" data-layout-ignore style="left:520px;top:500px;transform:rotate(-4deg)"><div class="card-name">Sam Okafor</div><div class="card-title">Founder</div></div>
+          <div class="card" data-layout-ignore style="left:640px;top:380px;transform:rotate(11deg)"><div class="card-name">Mei Tanaka</div><div class="card-title">Engineering Manager</div></div>
+          <div class="card" data-layout-ignore style="left:490px;top:460px;transform:rotate(-7deg)"><div class="card-name">Diego Morales</div><div class="card-title">Sales Lead</div></div>
+          <div class="card" data-layout-ignore style="left:580px;top:420px;transform:rotate(3deg)"><div class="card-name">Hannah Berg</div><div class="card-title">Recruiter</div></div>
+          <div class="card" data-layout-ignore style="left:560px;top:450px;transform:rotate(-2deg)"><div class="card-name">Chris Novak</div><div class="card-title">Product Manager</div></div>
+          <div id="mt-alexcard" class="card">
+            <div class="card-name">Alex Rivera</div>
+            <div class="card-title">Product Designer</div>
+            <div class="card-place">San Francisco</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // One span per character, so typing is a seekable stagger rather than a timer.
+      function splitChars(root) {
+        const out = [];
+        const walk = node => {
+          Array.from(node.childNodes).forEach(child => {
+            if (child.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              for (const ch of child.textContent) {
+                const s = document.createElement('span');
+                s.textContent = ch;
+                frag.appendChild(s);
+                out.push(s);
+              }
+              node.replaceChild(frag, child);
+            } else if (child.nodeType === 1) {
+              walk(child);
+            }
+          });
+        };
+        walk(root);
+        return out;
+      }
+
+      const CPS = 36;
+      const q1 = splitChars(document.querySelector('#mt-q1'));
+      const a1 = splitChars(document.querySelector('#mt-a1'));
+      const q2Words = document.querySelectorAll('#mt-q2 .word');
+
+      // Alex's card lands on the pile; the camera then pushes into the card's blank right half.
+      // P is that point in camera space (card centre 900,1640 plus 180 px along the card's -3 deg axis).
+      const P = { x: 1079.75, y: 1630.58 };
+
+      const tl = gsap.timeline({ paused: true });
+      tl.set('#mt-cam', { x: 0, y: 0, scale: 1, transformOrigin: `${P.x}px ${P.y}px` }, 0);
+
+      // Shot 1: the question, then Alex's answer, cut off mid-word.
+      tl.fromTo(q1, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 1 / CPS, ease: 'none' }, 0.25);
+      tl.fromTo(a1, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 1 / CPS, ease: 'none' }, 1.3);
+
+      // Shot 2: the stranger moves on.
+      tl.fromTo(q2Words, { opacity: 0, filter: 'blur(6px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.06, ease: 'power2.out' }, 2.8);
+
+      // Tilt down to the table.
+      tl.fromTo('#mt-cam', { y: 0 }, { y: -1080, duration: 0.6, ease: 'power2.inOut' }, 4.5);
+      tl.fromTo('#mt-cam', { filter: 'blur(0px)' }, { filter: 'blur(6px)', duration: 0.3, ease: 'power2.in' }, 4.5);
+      tl.to('#mt-cam', { filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, 4.8);
+
+      // Alex's card drops onto the stack. It stays hidden until then: above the table it would sit
+      // under the badge, clipped by the table but still read as covered text.
+      tl.fromTo('#mt-alexcard', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 5.1);
+      tl.fromTo('#mt-alexcard', { y: -1150, rotation: -16 },
+        { y: 0, rotation: -3, duration: 0.6, ease: 'back.out(1.4)' }, 5.1);
+
+      // Object becomes the world: push into the card's blank half until it fills the frame.
+      tl.fromTo('#mt-cam', { x: 0, y: -1080, scale: 1 },
+        { x: 960 - P.x, y: 540 - P.y, scale: 10, duration: 0.7, ease: 'power3.in', immediateRender: false }, 6.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['meetup'] = tl;
+    })();
+  </script>
+</template>

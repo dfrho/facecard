@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #faf8f5); }
+    #rv-block { position: absolute; left: 160px; top: 360px; width: 1600px; }
+    #rv-title {
+      font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 132px;
+      line-height: 1.05; letter-spacing: -0.01em; color: var(--color-ink, #191615);
+    }
+    #rv-sub {
+      margin-top: 36px; font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 52px; color: #70645c;
+    }
+    .rv-word { display: inline-block; }
+  </style>
+
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080"
+    data-composition-variables='[
+      {"id":"reveal-sub","type":"string","label":"Reveal subline","default":"for professionals who network"}
+    ]'>
+    <div id="rv-block" class="clip" data-start="0" data-duration="2.2" data-track-index="0">
+      <h1 id="rv-title">
+        <span class="rv-word">AI</span> <span class="rv-word">video</span>
+        <span class="rv-word">business</span> <span class="rv-word">cards</span>
+      </h1>
+      <p id="rv-sub" data-var-text="reveal-sub">for professionals who network</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Per word: blur and opacity only, no translate.
+      tl.fromTo('#rv-title .rv-word', { opacity: 0, filter: 'blur(6px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.13, stagger: 0.07, ease: 'power2.out' }, 0.05);
+      tl.fromTo('#rv-sub', { opacity: 0, filter: 'blur(8px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.2, ease: 'power2.out' }, 0.55);
+      // Leave clean before the cut to Step 1.
+      tl.to('#rv-title .rv-word', { opacity: 0, filter: 'blur(8px)', duration: 0.18, stagger: 0.03, ease: 'power2.in' }, 1.85);
+      tl.to('#rv-sub', { opacity: 0, filter: 'blur(8px)', duration: 0.18, ease: 'power2.in' }, 1.9);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['reveal'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,125 @@
+<template>
+  <style>
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+    @font-face { font-family: 'Fraunces'; src: url('assets/fonts/fraunces-italic-latin.woff2') format('woff2'); font-weight: 100 900; font-style: italic; }
+    @font-face { font-family: 'DM Sans'; src: url('assets/fonts/dm-sans-latin.woff2') format('woff2'); font-weight: 100 1000; font-style: normal; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--color-ground, #faf8f5); }
+
+    .ui-arrive { position: absolute; inset: 0; }
+    .ui-cam { position: absolute; left: 0; top: 0; width: 960px; height: 1500px; transform-origin: 0 0; }
+    .ui-page { position: absolute; left: 0; top: 0; width: 960px; height: 1500px; background: var(--color-ground, #faf8f5); color: #191615; font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 24px; }
+    .ui-header { position: absolute; left: 0; top: 0; width: 960px; height: 64px; border-bottom: 1px solid #dad3c8; }
+    .ui-logo { position: absolute; left: 24px; top: 18px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 20px; line-height: 28px; letter-spacing: -0.025em; }
+    .ui-nav { position: absolute; right: 24px; top: 14px; display: flex; align-items: center; gap: 24px; font-size: 14px; line-height: 20px; color: #70645c; }
+    .ui-btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; height: 40px; padding: 0 16px; }
+    .ui-btn-sm { height: 36px; padding: 0 12px; }
+    .ui-btn-primary { background: #25777e; color: #faf8f5; }
+    .ui-btn-outline { border: 1px solid #dad3c8; background: #faf8f5; color: #191615; }
+    .ui-step { position: absolute; left: 56px; top: 120px; font-size: 12px; line-height: 16px; letter-spacing: 0.2em; text-transform: uppercase; color: #70645c; }
+    .ui-h1 { position: absolute; left: 56px; top: 148px; font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 36px; line-height: 40px; }
+    .ui-lead { position: absolute; left: 56px; top: 200px; width: 848px; font-size: 18px; line-height: 28px; color: #70645c; }
+    .ui-card { position: absolute; left: 56px; top: 260px; width: 848px; border: 1px solid #dad3c8; border-radius: 12px; background: #f2eee9; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+    .ui-abs { position: absolute; }
+    .ui-h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; line-height: 28px; }
+    .ui-h3 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 18px; line-height: 28px; }
+    .ui-small { font-size: 14px; line-height: 20px; color: #70645c; }
+    .ui-help { font-size: 12px; line-height: 16px; color: #70645c; }
+
+    #s3-spinner-block { left: 24px; top: 104px; width: 800px; height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #s3-spinner { width: 32px; height: 32px; border-radius: 50%; border-bottom: 2px solid #25777e; margin-bottom: 16px; }
+    #s3-box { left: 24px; top: 104px; width: 800px; height: 525px; border: 1px solid #dad3c8; border-left: 4px solid #25777e; border-radius: 6px; background: #f2eee9; padding: 24px; }
+    #s3-box p { font-family: 'Fraunces', serif; font-style: italic; font-size: 16px; line-height: 26px; margin-bottom: 26px; }
+    #s3-box p:last-child { margin-bottom: 0; }
+    #s3-textarea { left: 24px; top: 743px; width: 800px; height: 192px; border: 1px solid #dad3c8; border-radius: 6px; background: #faf8f5; padding: 8px 12px; font-size: 14px; line-height: 20px; overflow: hidden; white-space: pre-line; }
+    #s3-next-press { position: absolute; inset: 0; border-radius: 6px; background: rgba(250,248,245,.1); }
+    .cursor { position: absolute; left: 0; top: 0; width: 38px; height: 56px; z-index: 50; }
+  </style>
+
+  <div id="root" data-composition-id="step3" data-width="1920" data-height="1080">
+    <div id="s3-arrive" class="ui-arrive clip" data-start="0" data-duration="4.4" data-track-index="0">
+      <div id="s3-cam" class="ui-cam">
+        <div class="ui-page">
+          <div class="ui-header">
+            <div class="ui-logo">FaceCard</div>
+            <div class="ui-nav"><span>Features</span><span>Pricing</span><span class="ui-btn ui-btn-sm ui-btn-outline">Logout</span></div>
+          </div>
+          <div class="ui-step" data-layout-ignore>Step 3 of 5</div>
+          <h1 class="ui-h1">Your Script</h1>
+          <p class="ui-lead">Review and edit your personalized video script below.</p>
+
+          <div class="ui-card" style="height: 1047px">
+            <h2 class="ui-abs ui-h2" style="left:24px;top:24px">Script Preview</h2>
+            <span class="ui-abs ui-btn ui-btn-sm" style="right:24px;top:20px">Show History</span>
+            <p class="ui-abs ui-small" style="left:24px;top:60px">This script has been generated based on your profile information.</p>
+
+            <!-- The real loading state, then the real script -->
+            <div id="s3-spinner-block" class="ui-abs">
+              <div id="s3-spinner"></div>
+              <p style="color:#70645c">Generating your personalized script...</p>
+            </div>
+            <div id="s3-box" class="ui-abs">
+              <p class="s3-para">Hi, I'm Alex Rivera, a product designer.</p>
+              <p class="s3-para">I help SaaS teams redesign onboarding so new users actually reach their first win fast, instead of getting lost and dropping off.</p>
+              <p class="s3-para">Here's something you should know about me: I sketch every app on a paper napkin before I ever open Figma. I like solving the real problem before I touch a single pixel.</p>
+              <p class="s3-para">I've redesigned onboarding for a B2B analytics app, and I built a design system that four product teams now share. User research, design systems, that first-run experience — that's where I do my best work.</p>
+              <p class="s3-para">I also run design critiques for early-stage founders, so if you're building something new, let's talk.</p>
+              <p class="s3-para">Right now, I'm looking for a design lead role at a climate tech startup. Climate is where I want to put this work. So if you're a founder or hiring manager building in that space and you care about the first experience people have with your product, I'd love to connect.</p>
+              <p class="s3-para">Send me a message on LinkedIn. Let's build something that actually helps people.</p>
+            </div>
+
+            <span class="ui-abs ui-btn ui-btn-outline" style="left:200px;top:653px;width:448px">Regenerate Script</span>
+            <h3 class="ui-abs ui-h3" style="left:24px;top:707px">Edit Script</h3>
+            <div id="s3-textarea" class="ui-abs">Hi, I'm Alex Rivera, a product designer.
+
+I help SaaS teams redesign onboarding so new users actually reach their first win fast, instead of getting lost and dropping off.
+
+Here's something you should know about me: I sketch every app on a paper napkin before I ever open Figma.</div>
+            <p class="ui-abs ui-help" data-layout-ignore style="left:24px;top:943px">Your edits are automatically saved as you type.</p>
+            <span class="ui-abs ui-btn ui-btn-outline" style="left:24px;top:983px">Back</span>
+            <span id="s3-next" class="ui-abs ui-btn ui-btn-primary" style="right:24px;top:983px">Next: Generate Video<span id="s3-next-press"></span></span>
+          </div>
+        </div>
+      </div>
+      <svg id="s3-cursor" class="cursor" viewBox="0 0 30 44" aria-hidden="true">
+        <path d="M2 2 L2 36 L10 28.5 L15.5 41 L21 38.5 L15.5 26.5 L26 26.5 Z" fill="#191615" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const EST = { scale: 2, x: 0, y: 0 };
+      const ASK = { scale: 2.4, x: -170, y: -1356 };    // the ask paragraph
+      const BTN = { scale: 2, x: 0, y: -1814 };         // the Back / Next row
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('#s3-cam', { scale: EST.scale * 1.06, x: -57.6, y: -32.4 },
+        { scale: EST.scale, x: EST.x, y: EST.y, duration: 0.45, ease: 'expo.out' }, 0);
+
+      // The spinner turns while the script is written (linear: constant speed is the point).
+      tl.fromTo('#s3-spinner', { rotation: 0 }, { rotation: 360 * 1.1, duration: 0.7, ease: 'none' }, 0);
+      tl.fromTo('#s3-spinner-block', { opacity: 1 }, { opacity: 0, duration: 0.12, ease: 'power2.in' }, 0.62);
+
+      // The script arrives paragraph by paragraph.
+      tl.fromTo('#s3-box', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out' }, 0.68);
+      tl.fromTo('#s3-box .s3-para', { opacity: 0, filter: 'blur(6px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.15, stagger: 0.08, ease: 'power2.out' }, 0.7);
+
+      // Push in on the ask paragraph, which carries the words Alex typed in Step 1.
+      tl.to('#s3-cam', { scale: ASK.scale, x: ASK.x, y: ASK.y, duration: 0.6, ease: 'power2.inOut' }, 1.25);
+
+      // Down to Next.
+      tl.to('#s3-cam', { scale: BTN.scale, x: BTN.x, y: BTN.y, duration: 0.45, ease: 'power2.inOut' }, 3.4);
+      tl.fromTo('#s3-cam', { filter: 'blur(0px)' }, { filter: 'blur(5px)', duration: 0.22, ease: 'power2.in', immediateRender: false }, 3.4);
+      tl.to('#s3-cam', { filter: 'blur(0px)', duration: 0.23, ease: 'power2.out' }, 3.62);
+      tl.fromTo('#s3-cursor', { x: 1540, y: 1000, scale: 1, transformOrigin: '3px 3px' },
+        { x: 1582, y: 718, duration: 0.5, ease: 'power2.inOut' }, 3.45);
+      tl.to('#s3-cursor', { scale: 0.86, duration: 0.08, ease: 'power2.in' }, 4.15);
+      tl.to('#s3-cursor', { scale: 1, duration: 0.08, ease: 'power2.out' }, 4.23);
+      tl.fromTo('#s3-next-press', { opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.15);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['step3'] = tl;
+    })();
+  </script>
+</template>
